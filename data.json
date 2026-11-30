@@ -32,7 +32,7 @@
   {
    "id": 6,
    "name": "こう",
-   "active": true
+   "active": false
   },
   {
    "id": 7,
@@ -71,6 +71,16 @@
      "memberId": 5,
      "status": "paid",
      "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
+     "amount": 5000
     }
    ]
   },
@@ -103,6 +113,16 @@
     {
      "memberId": 5,
      "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
      "amount": 5000
     }
    ]
@@ -137,6 +157,16 @@
      "memberId": 5,
      "status": "paid",
      "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
+     "amount": 5000
     }
    ]
   },
@@ -169,6 +199,16 @@
     {
      "memberId": 5,
      "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
      "amount": 5000
     }
    ]
@@ -208,6 +248,11 @@
      "memberId": 6,
      "status": "paid",
      "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
+     "amount": 5000
     }
    ]
   },
@@ -244,6 +289,11 @@
     },
     {
      "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
      "status": "exempt",
      "amount": 5000
     }
@@ -284,6 +334,11 @@
      "memberId": 6,
      "status": "paid",
      "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
+     "amount": 5000
     }
    ]
   },
@@ -322,6 +377,11 @@
      "memberId": 6,
      "status": "paid",
      "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
+     "amount": 5000
     }
    ]
   },
@@ -349,6 +409,21 @@
     {
      "memberId": 4,
      "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
      "amount": 5000
     }
    ]
@@ -378,6 +453,21 @@
      "memberId": 4,
      "status": "paid",
      "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
+     "amount": 5000
     }
    ]
   },
@@ -405,6 +495,21 @@
     {
      "memberId": 4,
      "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
      "amount": 5000
     }
    ]
@@ -434,6 +539,21 @@
      "memberId": 4,
      "status": "paid",
      "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
+     "amount": 5000
     }
    ]
   },
@@ -461,6 +581,21 @@
     {
      "memberId": 4,
      "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
      "amount": 5000
     }
    ]
@@ -492,12 +627,17 @@
      "amount": 5000
     },
     {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
      "memberId": 6,
      "status": "paid",
      "amount": 5000
     },
     {
-     "memberId": 5,
+     "memberId": 7,
      "status": "exempt",
      "amount": 5000
     }
@@ -538,6 +678,11 @@
      "memberId": 6,
      "status": "exempt",
      "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
+     "amount": 5000
     }
    ]
   },
@@ -568,12 +713,17 @@
      "amount": 5000
     },
     {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
      "memberId": 6,
      "status": "paid",
      "amount": 5000
     },
     {
-     "memberId": 5,
+     "memberId": 7,
      "status": "exempt",
      "amount": 5000
     }
@@ -606,12 +756,17 @@
      "amount": 5000
     },
     {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
      "memberId": 6,
      "status": "paid",
      "amount": 5000
     },
     {
-     "memberId": 5,
+     "memberId": 7,
      "status": "exempt",
      "amount": 5000
     }
@@ -644,12 +799,17 @@
      "amount": 5000
     },
     {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
      "memberId": 6,
      "status": "paid",
      "amount": 5000
     },
     {
-     "memberId": 5,
+     "memberId": 7,
      "status": "exempt",
      "amount": 5000
     }
@@ -682,12 +842,17 @@
      "amount": 5000
     },
     {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
      "memberId": 6,
      "status": "paid",
      "amount": 5000
     },
     {
-     "memberId": 5,
+     "memberId": 7,
      "status": "exempt",
      "amount": 5000
     }
@@ -720,12 +885,17 @@
      "amount": 5000
     },
     {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
      "memberId": 6,
      "status": "paid",
      "amount": 5000
     },
     {
-     "memberId": 5,
+     "memberId": 7,
      "status": "exempt",
      "amount": 5000
     }
@@ -756,6 +926,21 @@
      "memberId": 4,
      "status": "paid",
      "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
+     "amount": 5000
     }
    ]
   },
@@ -783,6 +968,21 @@
     {
      "memberId": 4,
      "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
      "amount": 5000
     }
    ]
@@ -814,8 +1014,8 @@
      "amount": 5000
     },
     {
-     "memberId": 7,
-     "status": "paid",
+     "memberId": 5,
+     "status": "exempt",
      "amount": 5000
     },
     {
@@ -824,8 +1024,8 @@
      "amount": 5000
     },
     {
-     "memberId": 5,
-     "status": "exempt",
+     "memberId": 7,
+     "status": "paid",
      "amount": 5000
     }
    ]
@@ -857,8 +1057,8 @@
      "amount": 5000
     },
     {
-     "memberId": 7,
-     "status": "paid",
+     "memberId": 5,
+     "status": "exempt",
      "amount": 5000
     },
     {
@@ -867,8 +1067,8 @@
      "amount": 5000
     },
     {
-     "memberId": 5,
-     "status": "exempt",
+     "memberId": 7,
+     "status": "paid",
      "amount": 5000
     }
    ]
@@ -986,13 +1186,13 @@
      "amount": 5000
     },
     {
-     "memberId": 6,
-     "status": "paid",
+     "memberId": 5,
+     "status": "exempt",
      "amount": 5000
     },
     {
-     "memberId": 5,
-     "status": "exempt",
+     "memberId": 6,
+     "status": "paid",
      "amount": 5000
     },
     {
@@ -1029,8 +1229,8 @@
      "amount": 5000
     },
     {
-     "memberId": 7,
-     "status": "paid",
+     "memberId": 5,
+     "status": "exempt",
      "amount": 5000
     },
     {
@@ -1039,8 +1239,8 @@
      "amount": 5000
     },
     {
-     "memberId": 5,
-     "status": "exempt",
+     "memberId": 7,
+     "status": "paid",
      "amount": 5000
     }
    ]
@@ -1072,8 +1272,8 @@
      "amount": 5000
     },
     {
-     "memberId": 7,
-     "status": "paid",
+     "memberId": 5,
+     "status": "exempt",
      "amount": 5000
     },
     {
@@ -1082,8 +1282,8 @@
      "amount": 5000
     },
     {
-     "memberId": 5,
-     "status": "exempt",
+     "memberId": 7,
+     "status": "paid",
      "amount": 5000
     }
    ]
@@ -1115,8 +1315,8 @@
      "amount": 5000
     },
     {
-     "memberId": 7,
-     "status": "paid",
+     "memberId": 5,
+     "status": "exempt",
      "amount": 5000
     },
     {
@@ -1125,8 +1325,8 @@
      "amount": 5000
     },
     {
-     "memberId": 5,
-     "status": "exempt",
+     "memberId": 7,
+     "status": "paid",
      "amount": 5000
     }
    ]
@@ -1158,8 +1358,8 @@
      "amount": 5000
     },
     {
-     "memberId": 7,
-     "status": "paid",
+     "memberId": 5,
+     "status": "exempt",
      "amount": 5000
     },
     {
@@ -1168,8 +1368,8 @@
      "amount": 5000
     },
     {
-     "memberId": 5,
-     "status": "exempt",
+     "memberId": 7,
+     "status": "paid",
      "amount": 5000
     }
    ]
@@ -1201,8 +1401,8 @@
      "amount": 5000
     },
     {
-     "memberId": 7,
-     "status": "paid",
+     "memberId": 5,
+     "status": "exempt",
      "amount": 5000
     },
     {
@@ -1211,8 +1411,8 @@
      "amount": 5000
     },
     {
-     "memberId": 5,
-     "status": "exempt",
+     "memberId": 7,
+     "status": "paid",
      "amount": 5000
     }
    ]
@@ -1502,13 +1702,13 @@
      "amount": 5000
     },
     {
-     "memberId": 6,
-     "status": "paid",
+     "memberId": 5,
+     "status": "exempt",
      "amount": 5000
     },
     {
-     "memberId": 5,
-     "status": "exempt",
+     "memberId": 6,
+     "status": "paid",
      "amount": 5000
     },
     {
@@ -1543,6 +1743,21 @@
      "memberId": 4,
      "status": "paid",
      "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
+     "amount": 5000
     }
    ]
   },
@@ -1570,6 +1785,21 @@
     {
      "memberId": 4,
      "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
      "amount": 5000
     }
    ]
@@ -1599,6 +1829,21 @@
      "memberId": 4,
      "status": "unpaid",
      "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
+     "amount": 5000
     }
    ]
   },
@@ -1626,6 +1871,21 @@
     {
      "memberId": 4,
      "status": "unpaid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
      "amount": 5000
     }
    ]
