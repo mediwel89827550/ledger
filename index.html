@@ -11,18 +11,18 @@
   .sub { color: #8a7f6d; font-size: 12px; margin-bottom: 12px; }
   .card { background: #fff; border: 1px solid #e3ddd0; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
   .card h2 { font-size: 15px; margin-bottom: 8px; }
-  .row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed #eee5d5; gap: 8px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed #eee5d5; gap: 8px; flex-wrap: wrap; }
   .row:last-child { border-bottom: none; }
   .name { font-weight: 600; }
   .nums { font-size: 13px; color: #5c5344; text-align: right; }
   .balance { font-weight: 700; color: #2b2620; }
   .neg { color: #c0392b; }
   .badge { display: inline-block; background: #c0392b; color: #fff; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: middle; }
-  .badge.gray { background: #b8ad99; }
-  .yearhead { width: 100%; text-align: left; background: #efe9dc; border: 1px solid #e3ddd0; border-radius: 12px; padding: 12px; font-size: 16px; font-weight: 700; margin-bottom: 8px; cursor: pointer; color: #2b2620; }
+  .yearhead { width: 100%; text-align: left; background: #efe9dc; border: 1px solid #e3ddd0; border-radius: 12px; padding: 12px; font-size: 16px; font-weight: 700; margin-bottom: 8px; cursor: pointer; color: #2b2620; font-family: inherit; }
   .round { background: #fff; border: 1px solid #e3ddd0; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
   .roundhead { display: block; width: 100%; text-align: left; background: none; border: none; font-family: inherit; font-weight: 700; margin-bottom: 6px; font-size: 15px; color: #2b2620; cursor: pointer; padding: 0; }
-  .pay { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px dashed #f0e9da; gap: 6px; }
+  .roundnote { font-size: 13px; color: #5c5344; margin-bottom: 6px; }
+  .pay { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px dashed #f0e9da; gap: 6px; flex-wrap: wrap; }
   .pay:last-child { border-bottom: none; }
   .stamp { display: inline-block; border: 2px solid #c0392b; color: #c0392b; font-weight: 800; border-radius: 6px; padding: 0 6px; transform: rotate(-6deg); font-size: 13px; }
   .st-unpaid { color: #c0392b; font-weight: 700; font-size: 13px; }
@@ -40,9 +40,11 @@
   #savestate { font-size: 12px; color: #8a7f6d; }
   .wd { font-size: 13px; color: #5c5344; }
   .hidden { display: none; }
-  input[type="text"], input[type="number"], input[type="password"], input[type="date"], select { font-size: 14px; padding: 7px; border: 1px solid #d8d0bd; border-radius: 8px; background: #fff; color: #2b2620; }
+  input[type="text"], input[type="number"], input[type="password"], input[type="date"], input[type="month"], select { font-size: 14px; padding: 7px; border: 1px solid #d8d0bd; border-radius: 8px; background: #fff; color: #2b2620; }
   .form { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
   .total-unpaid { font-size: 15px; font-weight: 700; }
+  .mini { font-size: 12px; padding: 5px 9px; }
+  .amt { cursor: pointer; text-decoration: underline dotted; }
 </style>
 </head>
 <body>
@@ -91,9 +93,26 @@
     <input type="number" id="nr-month" style="width:70px" min="1" max="12"> 月
     <button class="btn" id="addround-btn">回を追加</button>
   </div>
+  <div class="form">
+    <button class="btn sub2" id="genpast-btn">過去の回を自動で作る（開始月〜今月）</button>
+    <span class="wd" id="genpast-state"></span>
+  </div>
 </div>
 
 <div id="years"></div>
+
+<div class="card hidden" id="settings-card">
+  <h2>設定</h2>
+  <div class="form">
+    掛け金（月額） <input type="number" id="set-amount" style="width:110px"> 円
+  </div>
+  <div class="form">
+    開始月 <input type="month" id="set-start"> <button class="btn sub2 mini" id="set-start-clear">クリア</button>
+  </div>
+  <div class="form">
+    <button class="btn" id="settings-save-btn">設定を保存</button>
+  </div>
+</div>
 
 <script>
 const OWNER = "mediwel89827550";
@@ -143,17 +162,20 @@ function render() {
   // members
   $("members").innerHTML = data.members.map(m => {
     const s = memberStats(m.id);
+    const btns = editing ? `<span>` +
+      `<button class="btn sub2 mini" onclick="renameMember(${m.id})">名前変更</button> ` +
+      `<button class="btn sub2 mini" onclick="toggleActive(${m.id})">${m.active ? "無効にする" : "有効に戻す"}</button> ` +
+      `<button class="btn danger mini" onclick="deleteMember(${m.id})">削除</button></span>` : "";
     return `<div class="row"><span class="name">${esc(m.name)}${m.active ? "" : "（無効）"}</span>` +
       `<span class="nums">払った合計 ${yen(s.paid)}${s.unpaidCount ? ` ／ 未払い ${s.unpaidCount}件 ${yen(s.unpaidAmount)}` : ""}<br>` +
-      `引き出し ${yen(s.wd)} ／ 戻し ${yen(s.rt)} ／ 残高 <span class="balance ${s.balance < 0 ? "neg" : ""}">${yen(s.balance)}</span></span>` +
-      (editing ? `<button class="btn sub2" onclick="renameMember(${m.id})">名前変更</button>` : "") + `</div>`;
+      `引き出し ${yen(s.wd)} ／ 戻し ${yen(s.rt)} ／ 残高 <span class="balance ${s.balance < 0 ? "neg" : ""}">${yen(s.balance)}</span></span>${btns}</div>`;
   }).join("");
 
   // withdrawals
   const wds = [...data.withdrawals].sort((a, b) => (a.date < b.date ? 1 : -1));
   $("withdrawals").innerHTML = wds.length ? wds.map(w =>
     `<div class="row"><span class="wd">${esc(w.date)} ${esc(memberName(w.memberId))} ${w.kind === "withdraw" ? "引き出し" : "戻し"} ${w.kind === "withdraw" ? "−" : "+"}${yen(w.amount)}${w.note ? "（" + esc(w.note) + "）" : ""}</span>` +
-    (editing ? `<button class="btn danger" onclick="delWithdrawal(${w.id})">削除</button>` : "") + `</div>`
+    (editing ? `<button class="btn danger mini" onclick="delWithdrawal(${w.id})">削除</button>` : "") + `</div>`
   ).join("") : `<div class="wd">記録なし</div>`;
   $("wd-member").innerHTML = data.members.filter(m => m.active).map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join("");
 
@@ -168,12 +190,18 @@ function render() {
     if (!openYears.has(y)) return head;
     const body = rs.map(r => {
       const un = r.payments.filter(p => p.status === "unpaid").length;
-      const head = `<button class="roundhead" onclick="toggleRound(${r.id})">${openRounds.has(r.id) ? "▼" : "▶"} 第${roundNumber(r)}回（${r.year}年${r.month}月）${un ? `<span class="badge">未払あり</span>` : ""}</button>`;
-      if (!openRounds.has(r.id)) return `<div class="round">${head}</div>`;
+      const rhead = `<button class="roundhead" onclick="toggleRound(${r.id})">${openRounds.has(r.id) ? "▼" : "▶"} 第${roundNumber(r)}回（${r.year}年${r.month}月）${un ? `<span class="badge">未払あり</span>` : ""}</button>`;
+      if (!openRounds.has(r.id)) return `<div class="round">${rhead}</div>`;
+      const note = r.note ? `<div class="roundnote">メモ：${esc(r.note)}</div>` : "";
+      const roundBtns = editing ? `<div class="form">` +
+        `<button class="btn sub2 mini" onclick="setAllPay(${r.id},'paid')">全員済</button>` +
+        `<button class="btn sub2 mini" onclick="setAllPay(${r.id},'unpaid')">全員未</button>` +
+        `<button class="btn sub2 mini" onclick="editRoundNote(${r.id})">メモを編集</button>` +
+        `<button class="btn danger mini" onclick="deleteRound(${r.id})">この回を削除</button></div>` : "";
       const pays = r.payments.map(p => {
         const nm = esc(memberName(p.memberId));
         if (editing) {
-          return `<div class="pay"><span>${nm} ${yen(p.amount)}</span><span class="seg">` +
+          return `<div class="pay"><span>${nm} <span class="amt" title="タップで金額を変更" onclick="editAmount(${r.id},${p.memberId})">${yen(p.amount)}</span></span><span class="seg">` +
             `<button class="${p.status === "paid" ? "on-paid" : ""}" onclick="setPay(${r.id},${p.memberId},'paid')">済</button>` +
             `<button class="${p.status === "unpaid" ? "on-unpaid" : ""}" onclick="setPay(${r.id},${p.memberId},'unpaid')">未</button>` +
             `<button class="${p.status === "exempt" ? "on-exempt" : ""}" onclick="setPay(${r.id},${p.memberId},'exempt')">免除</button></span></div>`;
@@ -181,8 +209,7 @@ function render() {
         const st = p.status === "paid" ? `<span class="stamp">済</span>` : p.status === "unpaid" ? `<span class="st-unpaid">未払い</span>` : `<span class="st-exempt">免除</span>`;
         return `<div class="pay"><span>${nm}</span><span>${yen(p.amount)} ${st}</span></div>`;
       }).join("");
-      const bulk = editing ? `<div class="form"><button class="btn sub2" onclick="setAllPay(${r.id},'paid')">全員済</button><button class="btn sub2" onclick="setAllPay(${r.id},'unpaid')">全員未</button></div>` : "";
-      return `<div class="round">${head}${bulk}${pays}</div>`;
+      return `<div class="round">${rhead}${note}${roundBtns}${pays}</div>`;
     }).join("");
     return head + body;
   }).join("");
@@ -190,14 +217,42 @@ function render() {
   $("addmember-form").classList.toggle("hidden", !editing);
   $("wd-form").classList.toggle("hidden", !editing);
   $("addround-card").classList.toggle("hidden", !editing);
+  $("settings-card").classList.toggle("hidden", !editing);
   $("tokenbtn").classList.toggle("hidden", !editing);
   $("lockbtn").classList.toggle("hidden", !editing);
   $("editbtn").classList.toggle("hidden", editing);
+  if (editing) {
+    $("set-amount").value = data.settings.monthlyAmount;
+    $("set-start").value = data.settings.startMonth || "";
+    updateGenPastState();
+  }
 }
 
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function toggleYear(y) { openYears.has(y) ? openYears.delete(y) : openYears.add(y); render(); }
 function toggleRound(id) { openRounds.has(id) ? openRounds.delete(id) : openRounds.add(id); render(); }
+function localToday() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function missingPastRounds() {
+  const sm = data.settings.startMonth;
+  if (!sm) return null;
+  const [sy, smo] = sm.split("-").map(Number);
+  const now = new Date();
+  const missing = [];
+  let y = sy, m = smo;
+  while (y < now.getFullYear() || (y === now.getFullYear() && m <= now.getMonth() + 1)) {
+    if (!data.rounds.some(r => r.year === y && r.month === m)) missing.push({ year: y, month: m });
+    m++; if (m > 12) { m = 1; y++; }
+  }
+  return missing;
+}
+function updateGenPastState() {
+  const missing = missingPastRounds();
+  $("genpast-state").textContent = missing === null ? "開始月が未設定です" : (missing.length ? `未作成 ${missing.length}件` : "作成済み");
+  $("genpast-btn").disabled = !missing || !missing.length;
+}
 
 // ---- GitHub save ----
 async function saveData() {
@@ -231,6 +286,32 @@ function setAllPay(roundId, status) {
   r.payments.forEach(p => p.status = status);
   render(); saveData();
 }
+function editAmount(roundId, memberId) {
+  const r = data.rounds.find(r => r.id === roundId);
+  const p = r.payments.find(p => p.memberId === memberId);
+  if (!p) return;
+  const v = prompt("金額（マイナスも可）", p.amount);
+  if (v === null) return;
+  const n = parseInt(v, 10);
+  if (isNaN(n) || n < -10000000 || n > 10000000) { alert("金額を確認してください"); return; }
+  p.amount = n;
+  render(); saveData();
+}
+function editRoundNote(roundId) {
+  const r = data.rounds.find(r => r.id === roundId);
+  if (!r) return;
+  const v = prompt("この回のメモ", r.note || "");
+  if (v === null) return;
+  r.note = v.trim();
+  render(); saveData();
+}
+function deleteRound(roundId) {
+  const r = data.rounds.find(r => r.id === roundId);
+  if (!r) return;
+  if (!confirm(`第${roundNumber(r)}回（${r.year}年${r.month}月）を削除しますか？`)) return;
+  data.rounds = data.rounds.filter(x => x.id !== roundId);
+  render(); saveData();
+}
 function renameMember(id) {
   const m = data.members.find(m => m.id === id);
   if (!m) return;
@@ -239,9 +320,20 @@ function renameMember(id) {
   m.name = name.trim();
   render(); saveData();
 }
-function localToday() {
-  const d = new Date();
-  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+function toggleActive(id) {
+  const m = data.members.find(m => m.id === id);
+  if (!m) return;
+  m.active = !m.active;
+  render(); saveData();
+}
+function deleteMember(id) {
+  const m = data.members.find(m => m.id === id);
+  if (!m) return;
+  if (!confirm(`${m.name} を削除しますか？この人の支払い行と引き出し・戻しの記録も消えます。`)) return;
+  data.members = data.members.filter(x => x.id !== id);
+  for (const r of data.rounds) r.payments = r.payments.filter(p => p.memberId !== id);
+  data.withdrawals = data.withdrawals.filter(w => w.memberId !== id);
+  render(); saveData();
 }
 function delWithdrawal(id) {
   if (!confirm("この記録を削除しますか？")) return;
@@ -270,7 +362,25 @@ $("addround-btn").onclick = () => {
   if (data.rounds.some(r => r.year === y && r.month === m)) { alert("その回は既にあります"); return; }
   const id = Math.max(0, ...data.rounds.map(r => r.id)) + 1;
   data.rounds.push({ id, year: y, month: m, note: "", payments: data.members.filter(x => x.active).map(x => ({ memberId: x.id, status: "unpaid", amount: data.settings.monthlyAmount })) });
-  openYears.add(y);
+  openYears.add(y); openRounds.add(id);
+  render(); saveData();
+};
+$("genpast-btn").onclick = () => {
+  const missing = missingPastRounds();
+  if (!missing || !missing.length) return;
+  let nextId = Math.max(0, ...data.rounds.map(r => r.id)) + 1;
+  for (const mm of missing) {
+    data.rounds.push({ id: nextId++, year: mm.year, month: mm.month, note: "", payments: data.members.filter(x => x.active).map(x => ({ memberId: x.id, status: "unpaid", amount: data.settings.monthlyAmount })) });
+  }
+  render(); saveData();
+};
+$("set-start-clear").onclick = () => { $("set-start").value = ""; };
+$("settings-save-btn").onclick = () => {
+  const amt = parseInt($("set-amount").value, 10);
+  if (!amt || amt <= 0) { alert("掛け金を確認してください"); return; }
+  data.settings.monthlyAmount = amt;
+  data.settings.startMonth = $("set-start").value || "";
+  $("updated").textContent = "掛け金 月額 " + yen(data.settings.monthlyAmount) + " ／ 開始 " + (data.settings.startMonth || "未設定");
   render(); saveData();
 };
 
@@ -304,7 +414,7 @@ $("lockbtn").onclick = () => { editing = false; render(); };
       const latest = sortedRounds()[sortedRounds().length - 1];
       if (latest) openRounds.add(latest.id);
     }
-    $("updated").textContent = "掛け金 月額 " + yen(data.settings.monthlyAmount) + " ／ 開始 " + data.settings.startMonth;
+    $("updated").textContent = "掛け金 月額 " + yen(data.settings.monthlyAmount) + " ／ 開始 " + (data.settings.startMonth || "未設定");
     render();
   } catch (e) {
     $("updated").textContent = "データを読み込めませんでした";
