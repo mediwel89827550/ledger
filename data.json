@@ -1925,14 +1925,6 @@
    "date": "2026-11-29"
   },
   {
-   "id": 5,
-   "memberId": 6,
-   "kind": "withdraw",
-   "amount": 95000,
-   "note": "全て引き出し",
-   "date": "2026-11-29"
-  },
-  {
    "id": 7,
    "memberId": 1,
    "kind": "withdraw",
