@@ -150,6 +150,18 @@ function memberStats(id) {
   return { paid, unpaidCount, unpaidAmount, wd, rt, balance: paid - wd + rt };
 }
 
+function normalizeData() {
+  if (!data) return;
+  for (const r of data.rounds) {
+    for (const m of data.members) {
+      if (!r.payments.some(p => p.memberId === m.id)) {
+        r.payments.push({ memberId: m.id, status: "exempt", amount: data.settings.monthlyAmount });
+      }
+    }
+    r.payments.sort((a, b) => a.memberId - b.memberId);
+  }
+}
+
 function roundHTML(r, alwaysOpen) {
   const un = r.payments.filter(p => p.status === "unpaid").length;
   const open = alwaysOpen || openRounds.has(r.id);
@@ -161,6 +173,7 @@ function roundHTML(r, alwaysOpen) {
   const note = r.note ? `<div class="roundnote">メモ：${esc(r.note)}</div>` : "";
   const roundBtns = editing ? `<div class="form">` +
     `<button class="btn sub2 mini" onclick="setAllPay(${r.id},'paid')">全員済</button>` +
+    `<button class="btn sub2 mini" onclick="setCorePay(${r.id})">いつメン済</button>` +
     `<button class="btn sub2 mini" onclick="setAllPay(${r.id},'unpaid')">全員未</button>` +
     `<button class="btn sub2 mini" onclick="editRoundNote(${r.id})">メモを編集</button>` +
     `<button class="btn danger mini" onclick="deleteRound(${r.id})">この回を削除</button></div>` : "";
@@ -179,6 +192,7 @@ function roundHTML(r, alwaysOpen) {
 }
 
 function render() {
+  normalizeData();
   // overall
   let tu = 0, tb = 0;
   for (const m of data.members) { const s = memberStats(m.id); tu += s.unpaidAmount; tb += s.balance; }
@@ -267,11 +281,17 @@ function setPay(roundId, memberId, status) {
   if (p) p.status = status;
   render(); saveData();
 }
-const CORE_IDS = [1, 2, 3, 4]; // かず・やす・なか・ゆう（「全員済／全員未」の対象）
+const CORE_IDS = [1, 2, 3, 4]; // かず・やす・なか・ゆう（「いつメン済」の対象）
 function setAllPay(roundId, status) {
   const r = data.rounds.find(r => r.id === roundId);
   if (!r) return;
-  r.payments.forEach(p => { if (CORE_IDS.includes(p.memberId)) p.status = status; });
+  r.payments.forEach(p => p.status = status);
+  render(); saveData();
+}
+function setCorePay(roundId) {
+  const r = data.rounds.find(r => r.id === roundId);
+  if (!r) return;
+  r.payments.forEach(p => { if (CORE_IDS.includes(p.memberId)) p.status = "paid"; });
   render(); saveData();
 }
 function editAmount(roundId, memberId) {
