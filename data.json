@@ -1893,14 +1893,6 @@
  ],
  "withdrawals": [
   {
-   "id": 3,
-   "memberId": 3,
-   "kind": "withdraw",
-   "amount": 10000,
-   "note": "WIN5",
-   "date": "2026-11-29"
-  },
-  {
    "id": 4,
    "memberId": 4,
    "kind": "withdraw",
