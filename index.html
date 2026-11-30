@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金額管理</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background: #f5f2ec; color: #2b2620; padding: 12px; max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 8px 0 4px; }
+  .sub { color: #8a7f6d; font-size: 12px; margin-bottom: 12px; }
+  .card { background: #fff; border: 1px solid #e3ddd0; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+  .card h2 { font-size: 15px; margin-bottom: 8px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed #eee5d5; gap: 8px; }
+  .row:last-child { border-bottom: none; }
+  .name { font-weight: 600; }
+  .nums { font-size: 13px; color: #5c5344; text-align: right; }
+  .balance { font-weight: 700; color: #2b2620; }
+  .neg { color: #c0392b; }
+  .badge { display: inline-block; background: #c0392b; color: #fff; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: middle; }
+  .badge.gray { background: #b8ad99; }
+  .yearhead { width: 100%; text-align: left; background: #efe9dc; border: 1px solid #e3ddd0; border-radius: 12px; padding: 12px; font-size: 16px; font-weight: 700; margin-bottom: 8px; cursor: pointer; color: #2b2620; }
+  .round { background: #fff; border: 1px solid #e3ddd0; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+  .roundhead { font-weight: 700; margin-bottom: 6px; font-size: 15px; }
+  .pay { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px dashed #f0e9da; gap: 6px; }
+  .pay:last-child { border-bottom: none; }
+  .stamp { display: inline-block; border: 2px solid #c0392b; color: #c0392b; font-weight: 800; border-radius: 6px; padding: 0 6px; transform: rotate(-6deg); font-size: 13px; }
+  .st-unpaid { color: #c0392b; font-weight: 700; font-size: 13px; }
+  .st-exempt { color: #a2937a; font-size: 13px; }
+  button { font-family: inherit; cursor: pointer; }
+  .btn { background: #2b2620; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 14px; }
+  .btn.sub2 { background: #efe9dc; color: #2b2620; border: 1px solid #d8d0bd; }
+  .btn.danger { background: #fff; color: #c0392b; border: 1px solid #c0392b; }
+  .seg { display: inline-flex; border: 1px solid #d8d0bd; border-radius: 8px; overflow: hidden; }
+  .seg button { border: none; background: #fff; padding: 6px 10px; font-size: 13px; color: #5c5344; }
+  .seg button.on-paid { background: #c0392b; color: #fff; font-weight: 700; }
+  .seg button.on-unpaid { background: #f3e2c7; color: #8a5a12; font-weight: 700; }
+  .seg button.on-exempt { background: #e8e2d4; color: #5c5344; font-weight: 700; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+  #savestate { font-size: 12px; color: #8a7f6d; }
+  .wd { font-size: 13px; color: #5c5344; }
+  .hidden { display: none; }
+  input[type="text"], input[type="number"], input[type="password"], select { font-size: 14px; padding: 7px; border: 1px solid #d8d0bd; border-radius: 8px; background: #fff; color: #2b2620; }
+  .form { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .total-unpaid { font-size: 15px; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>金額管理</h1>
+<div class="sub" id="updated">読み込み中…</div>
+
+<div class="toolbar">
+  <button class="btn sub2" id="editbtn">編集モード</button>
+  <button class="btn sub2 hidden" id="tokenbtn">鍵を変更</button>
+  <button class="btn sub2 hidden" id="lockbtn">編集を終了</button>
+  <span id="savestate"></span>
+</div>
+
+<div class="card">
+  <h2>全体</h2>
+  <div class="row"><span>未払いの合計</span><span class="total-unpaid" id="total-unpaid">-</span></div>
+  <div class="row"><span>残高の合計（払った − 引き出し ＋ 戻し）</span><span class="balance" id="total-balance">-</span></div>
+</div>
+
+<div class="card">
+  <h2>メンバー</h2>
+  <div id="members"></div>
+  <div class="form hidden" id="addmember-form">
+    <input type="text" id="newmember-name" placeholder="名前" size="10">
+    <button class="btn" id="addmember-btn">メンバー追加</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>引き出し・戻しの記録</h2>
+  <div id="withdrawals"></div>
+  <div class="form hidden" id="wd-form">
+    <select id="wd-member"></select>
+    <select id="wd-kind"><option value="withdraw">引き出し</option><option value="return">戻し</option></select>
+    <input type="number" id="wd-amount" placeholder="金額" style="width:100px">
+    <input type="text" id="wd-note" placeholder="メモ" size="10">
+    <button class="btn" id="wd-add-btn">記録する</button>
+  </div>
+</div>
+
+<div class="card hidden" id="addround-card">
+  <h2>新しい回を追加</h2>
+  <div class="form">
+    <input type="number" id="nr-year" style="width:90px"> 年
+    <input type="number" id="nr-month" style="width:70px" min="1" max="12"> 月
+    <button class="btn" id="addround-btn">回を追加</button>
+  </div>
+</div>
+
+<div id="years"></div>
+
+<script>
+const OWNER = "mediwel89827550";
+const REPO = "ledger";
+const DATA_PATH = "data.json";
+let data = null;
+let editing = false;
+let token = localStorage.getItem("gh_token") || "";
+const openYears = new Set();
+
+const yen = n => "¥" + Number(n).toLocaleString("ja-JP");
+const $ = id => document.getElementById(id);
+
+function memberName(id) {
+  const m = data.members.find(m => m.id === id);
+  return m ? m.name : "?";
+}
+function sortedRounds() {
+  return [...data.rounds].sort((a, b) => a.year - b.year || a.month - b.month);
+}
+function roundNumber(r) {
+  return sortedRounds().findIndex(x => x.id === r.id) + 1;
+}
+function memberStats(id) {
+  let paid = 0, unpaidCount = 0, unpaidAmount = 0;
+  for (const r of data.rounds) for (const p of r.payments) {
+    if (p.memberId !== id) continue;
+    if (p.status === "paid") paid += p.amount;
+    if (p.status === "unpaid") { unpaidCount++; unpaidAmount += p.amount; }
+  }
+  let wd = 0, rt = 0;
+  for (const w of data.withdrawals) {
+    if (w.memberId !== id) continue;
+    if (w.kind === "withdraw") wd += w.amount; else rt += w.amount;
+  }
+  return { paid, unpaidCount, unpaidAmount, wd, rt, balance: paid - wd + rt };
+}
+
+function render() {
+  // overall
+  let tu = 0, tb = 0;
+  for (const m of data.members) { const s = memberStats(m.id); tu += s.unpaidAmount; tb += s.balance; }
+  $("total-unpaid").textContent = yen(tu);
+  $("total-balance").textContent = yen(tb);
+
+  // members
+  $("members").innerHTML = data.members.map(m => {
+    const s = memberStats(m.id);
+    return `<div class="row"><span class="name">${esc(m.name)}${m.active ? "" : "（無効）"}</span>` +
+      `<span class="nums">払った合計 ${yen(s.paid)}${s.unpaidCount ? ` ／ 未払い ${s.unpaidCount}件 ${yen(s.unpaidAmount)}` : ""}<br>` +
+      `引き出し ${yen(s.wd)} ／ 戻し ${yen(s.rt)} ／ 残高 <span class="balance ${s.balance < 0 ? "neg" : ""}">${yen(s.balance)}</span></span></div>`;
+  }).join("");
+
+  // withdrawals
+  const wds = [...data.withdrawals].sort((a, b) => (a.date < b.date ? 1 : -1));
+  $("withdrawals").innerHTML = wds.length ? wds.map(w =>
+    `<div class="row"><span class="wd">${esc(w.date)} ${esc(memberName(w.memberId))} ${w.kind === "withdraw" ? "引き出し" : "戻し"} ${w.kind === "withdraw" ? "−" : "+"}${yen(w.amount)}${w.note ? "（" + esc(w.note) + "）" : ""}</span>` +
+    (editing ? `<button class="btn danger" onclick="delWithdrawal(${w.id})">削除</button>` : "") + `</div>`
+  ).join("") : `<div class="wd">記録なし</div>`;
+  $("wd-member").innerHTML = data.members.filter(m => m.active).map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join("");
+
+  // years & rounds
+  const years = [...new Set(sortedRounds().map(r => r.year))].sort((a, b) => b - a);
+  $("years").innerHTML = years.map(y => {
+    const rs = sortedRounds().filter(r => r.year === y).sort((a, b) => b.month - a.month);
+    const unMonths = rs.filter(r => r.payments.some(p => p.status === "unpaid"));
+    const unCount = rs.reduce((n, r) => n + r.payments.filter(p => p.status === "unpaid").length, 0);
+    const head = `<button class="yearhead" onclick="toggleYear(${y})">${openYears.has(y) ? "▼" : "▶"} ${y}年` +
+      (unCount ? `<span class="badge">未払あり（${unMonths.length}か月・${unCount}件）</span>` : "") + `</button>`;
+    if (!openYears.has(y)) return head;
+    const body = rs.map(r => {
+      const un = r.payments.filter(p => p.status === "unpaid").length;
+      const pays = r.payments.map(p => {
+        const nm = esc(memberName(p.memberId));
+        if (editing) {
+          return `<div class="pay"><span>${nm} ${yen(p.amount)}</span><span class="seg">` +
+            `<button class="${p.status === "paid" ? "on-paid" : ""}" onclick="setPay(${r.id},${p.memberId},'paid')">済</button>` +
+            `<button class="${p.status === "unpaid" ? "on-unpaid" : ""}" onclick="setPay(${r.id},${p.memberId},'unpaid')">未</button>` +
+            `<button class="${p.status === "exempt" ? "on-exempt" : ""}" onclick="setPay(${r.id},${p.memberId},'exempt')">免除</button></span></div>`;
+        }
+        const st = p.status === "paid" ? `<span class="stamp">済</span>` : p.status === "unpaid" ? `<span class="st-unpaid">未払い</span>` : `<span class="st-exempt">免除</span>`;
+        return `<div class="pay"><span>${nm}</span><span>${yen(p.amount)} ${st}</span></div>`;
+      }).join("");
+      return `<div class="round"><div class="roundhead">第${roundNumber(r)}回（${r.year}年${r.month}月）${un ? `<span class="badge">未払あり</span>` : ""}</div>${pays}</div>`;
+    }).join("");
+    return head + body;
+  }).join("");
+
+  $("addmember-form").classList.toggle("hidden", !editing);
+  $("wd-form").classList.toggle("hidden", !editing);
+  $("addround-card").classList.toggle("hidden", !editing);
+  $("tokenbtn").classList.toggle("hidden", !editing);
+  $("lockbtn").classList.toggle("hidden", !editing);
+  $("editbtn").classList.toggle("hidden", editing);
+}
+
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function toggleYear(y) { openYears.has(y) ? openYears.delete(y) : openYears.add(y); render(); }
+
+// ---- GitHub save ----
+async function saveData() {
+  $("savestate").textContent = "保存中…";
+  try {
+    const api = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${DATA_PATH}`;
+    const headers = { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" };
+    const cur = await fetch(api, { headers });
+    if (!cur.ok) throw new Error("取得失敗 " + cur.status);
+    const sha = (await cur.json()).sha;
+    const body = JSON.stringify(data, null, 1);
+    const b64 = btoa(String.fromCharCode(...new TextEncoder().encode(body)));
+    const res = await fetch(api, { method: "PUT", headers, body: JSON.stringify({ message: "データ更新", content: b64, sha }) });
+    if (!res.ok) throw new Error("保存失敗 " + res.status);
+    $("savestate").textContent = "保存しました（反映まで少し時間がかかります）";
+  } catch (e) {
+    $("savestate").textContent = "保存に失敗しました：" + e.message;
+  }
+}
+
+// ---- edit ops ----
+function setPay(roundId, memberId, status) {
+  const r = data.rounds.find(r => r.id === roundId);
+  const p = r.payments.find(p => p.memberId === memberId);
+  if (p) p.status = status;
+  render(); saveData();
+}
+function delWithdrawal(id) {
+  if (!confirm("この記録を削除しますか？")) return;
+  data.withdrawals = data.withdrawals.filter(w => w.id !== id);
+  render(); saveData();
+}
+$("wd-add-btn").onclick = () => {
+  const amount = parseInt($("wd-amount").value, 10);
+  if (!amount) { alert("金額を入れてください"); return; }
+  const id = Math.max(0, ...data.withdrawals.map(w => w.id)) + 1;
+  data.withdrawals.push({ id, memberId: parseInt($("wd-member").value, 10), kind: $("wd-kind").value, amount, note: $("wd-note").value.trim(), date: new Date().toISOString().slice(0, 10) });
+  $("wd-amount").value = ""; $("wd-note").value = "";
+  render(); saveData();
+};
+$("addmember-btn").onclick = () => {
+  const name = $("newmember-name").value.trim();
+  if (!name) return;
+  const id = Math.max(0, ...data.members.map(m => m.id)) + 1;
+  data.members.push({ id, name, active: true });
+  $("newmember-name").value = "";
+  render(); saveData();
+};
+$("addround-btn").onclick = () => {
+  const y = parseInt($("nr-year").value, 10), m = parseInt($("nr-month").value, 10);
+  if (!y || !m || m < 1 || m > 12) { alert("年月を確認してください"); return; }
+  if (data.rounds.some(r => r.year === y && r.month === m)) { alert("その回は既にあります"); return; }
+  const id = Math.max(0, ...data.rounds.map(r => r.id)) + 1;
+  data.rounds.push({ id, year: y, month: m, note: "", payments: data.members.filter(x => x.active).map(x => ({ memberId: x.id, status: "unpaid", amount: data.settings.monthlyAmount })) });
+  openYears.add(y);
+  render(); saveData();
+};
+
+// ---- edit mode ----
+$("editbtn").onclick = () => {
+  if (!token) {
+    const t = prompt("編集用の鍵（トークン）を入力してください");
+    if (!t) return;
+    token = t.trim(); localStorage.setItem("gh_token", token);
+  }
+  editing = true; render();
+};
+$("tokenbtn").onclick = () => {
+  const t = prompt("新しい鍵（トークン）を入力してください", token);
+  if (t === null) return;
+  token = t.trim(); localStorage.setItem("gh_token", token);
+};
+$("lockbtn").onclick = () => { editing = false; render(); };
+
+// ---- load ----
+(async () => {
+  try {
+    const res = await fetch("data.json?t=" + Date.now());
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+    const now = new Date();
+    $("nr-year").value = now.getFullYear(); $("nr-month").value = now.getMonth() + 1;
+    $("updated").textContent = "掛け金 月額 " + yen(data.settings.monthlyAmount) + " ／ 開始 " + data.settings.startMonth;
+    render();
+  } catch (e) {
+    $("updated").textContent = "データを読み込めませんでした";
+  }
+})();
+</script>
+</body>
+</html>

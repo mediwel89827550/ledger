@@ -1,0 +1,1684 @@
+{
+ "settings": {
+  "monthlyAmount": 5000,
+  "startMonth": "2023-06"
+ },
+ "members": [
+  {
+   "id": 1,
+   "name": "かず",
+   "active": true
+  },
+  {
+   "id": 2,
+   "name": "やす",
+   "active": true
+  },
+  {
+   "id": 3,
+   "name": "なか",
+   "active": true
+  },
+  {
+   "id": 4,
+   "name": "ゆう",
+   "active": true
+  },
+  {
+   "id": 5,
+   "name": "りゅう",
+   "active": true
+  },
+  {
+   "id": 6,
+   "name": "こう",
+   "active": true
+  },
+  {
+   "id": 7,
+   "name": "けん",
+   "active": true
+  }
+ ],
+ "rounds": [
+  {
+   "id": 1,
+   "year": 2023,
+   "month": 6,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "year": 2023,
+   "month": 7,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "year": 2023,
+   "month": 8,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "year": 2023,
+   "month": 9,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "year": 2023,
+   "month": 10,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "unpaid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "year": 2023,
+   "month": 11,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "unpaid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "year": 2023,
+   "month": 12,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "unpaid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "year": 2024,
+   "month": 1,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "year": 2024,
+   "month": 2,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "year": 2024,
+   "month": 3,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "year": 2024,
+   "month": 4,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "year": 2024,
+   "month": 5,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "year": 2024,
+   "month": 6,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "year": 2024,
+   "month": 7,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "year": 2024,
+   "month": 8,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "year": 2024,
+   "month": 9,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "year": 2024,
+   "month": 10,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "year": 2024,
+   "month": 11,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "year": 2024,
+   "month": 12,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "year": 2025,
+   "month": 1,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "year": 2025,
+   "month": 2,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "year": 2025,
+   "month": 3,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "year": 2025,
+   "month": 4,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "year": 2025,
+   "month": 5,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "year": 2025,
+   "month": 6,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "year": 2025,
+   "month": 7,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "year": 2025,
+   "month": 8,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "year": 2025,
+   "month": 9,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "year": 2025,
+   "month": 10,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "year": 2025,
+   "month": 11,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "year": 2025,
+   "month": 12,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "year": 2026,
+   "month": 1,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "year": 2026,
+   "month": 2,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "year": 2026,
+   "month": 3,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "year": 2026,
+   "month": 4,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "year": 2026,
+   "month": 5,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "year": 2026,
+   "month": 6,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "year": 2026,
+   "month": 7,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "year": 2026,
+   "month": 8,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 6,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 5,
+     "status": "exempt",
+     "amount": 5000
+    },
+    {
+     "memberId": 7,
+     "status": "exempt",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "year": 2026,
+   "month": 9,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "year": 2026,
+   "month": 10,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "paid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "paid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "year": 2026,
+   "month": 11,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "unpaid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "unpaid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "unpaid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "unpaid",
+     "amount": 5000
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "year": 2026,
+   "month": 12,
+   "note": "",
+   "payments": [
+    {
+     "memberId": 1,
+     "status": "unpaid",
+     "amount": 5000
+    },
+    {
+     "memberId": 2,
+     "status": "unpaid",
+     "amount": 5000
+    },
+    {
+     "memberId": 3,
+     "status": "unpaid",
+     "amount": 5000
+    },
+    {
+     "memberId": 4,
+     "status": "unpaid",
+     "amount": 5000
+    }
+   ]
+  }
+ ],
+ "withdrawals": [
+  {
+   "id": 1,
+   "memberId": 1,
+   "kind": "withdraw",
+   "amount": 10000,
+   "note": "WIN5",
+   "date": "2026-11-29"
+  },
+  {
+   "id": 2,
+   "memberId": 2,
+   "kind": "withdraw",
+   "amount": 10000,
+   "note": "WIN5",
+   "date": "2026-11-29"
+  },
+  {
+   "id": 3,
+   "memberId": 3,
+   "kind": "withdraw",
+   "amount": 10000,
+   "note": "WIN5",
+   "date": "2026-11-29"
+  },
+  {
+   "id": 4,
+   "memberId": 4,
+   "kind": "withdraw",
+   "amount": 10000,
+   "note": "WIN5",
+   "date": "2026-11-29"
+  },
+  {
+   "id": 5,
+   "memberId": 6,
+   "kind": "withdraw",
+   "amount": 95000,
+   "note": "全て引き出し",
+   "date": "2026-11-29"
+  },
+  {
+   "id": 6,
+   "memberId": 1,
+   "kind": "withdraw",
+   "amount": 30000,
+   "note": "R8.10.28",
+   "date": "2026-11-30"
+  }
+ ]
+}
