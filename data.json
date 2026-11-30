@@ -1939,6 +1939,14 @@
    "amount": 10000,
    "note": "WIN5",
    "date": "2026-02-15"
+  },
+  {
+   "id": 11,
+   "memberId": 3,
+   "kind": "withdraw",
+   "amount": 10000,
+   "note": "WIN5",
+   "date": "2026-02-15"
   }
  ]
 }
