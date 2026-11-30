@@ -58,6 +58,15 @@
   <span id="savestate"></span>
 </div>
 
+<div class="card hidden" id="addround-card">
+  <h2>新しい回を追加</h2>
+  <div class="form">
+    <input type="number" id="nr-year" style="width:90px"> 年
+    <input type="number" id="nr-month" style="width:70px" min="1" max="12"> 月
+    <button class="btn" id="addround-btn">回を追加</button>
+  </div>
+</div>
+
 <div id="latest"></div>
 
 <div class="card">
@@ -85,19 +94,6 @@
     <input type="number" id="wd-amount" placeholder="金額" style="width:100px">
     <input type="text" id="wd-note" placeholder="メモ" size="10">
     <button class="btn" id="wd-add-btn">記録する</button>
-  </div>
-</div>
-
-<div class="card hidden" id="addround-card">
-  <h2>新しい回を追加</h2>
-  <div class="form">
-    <input type="number" id="nr-year" style="width:90px"> 年
-    <input type="number" id="nr-month" style="width:70px" min="1" max="12"> 月
-    <button class="btn" id="addround-btn">回を追加</button>
-  </div>
-  <div class="form">
-    <button class="btn sub2" id="genpast-btn">過去の回を自動で作る（開始月〜今月）</button>
-    <span class="wd" id="genpast-state"></span>
   </div>
 </div>
 
@@ -235,7 +231,6 @@ function render() {
   if (editing) {
     $("set-amount").value = data.settings.monthlyAmount;
     $("set-start").value = data.settings.startMonth || "";
-    updateGenPastState();
   }
 }
 
@@ -246,25 +241,6 @@ function localToday() {
   const d = new Date();
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }
-function missingPastRounds() {
-  const sm = data.settings.startMonth;
-  if (!sm) return null;
-  const [sy, smo] = sm.split("-").map(Number);
-  const now = new Date();
-  const missing = [];
-  let y = sy, m = smo;
-  while (y < now.getFullYear() || (y === now.getFullYear() && m <= now.getMonth() + 1)) {
-    if (!data.rounds.some(r => r.year === y && r.month === m)) missing.push({ year: y, month: m });
-    m++; if (m > 12) { m = 1; y++; }
-  }
-  return missing;
-}
-function updateGenPastState() {
-  const missing = missingPastRounds();
-  $("genpast-state").textContent = missing === null ? "開始月が未設定です" : (missing.length ? `未作成 ${missing.length}件` : "作成済み");
-  $("genpast-btn").disabled = !missing || !missing.length;
-}
-
 // ---- GitHub save ----
 async function saveData() {
   $("savestate").textContent = "保存中…";
@@ -375,15 +351,6 @@ $("addround-btn").onclick = () => {
   const id = Math.max(0, ...data.rounds.map(r => r.id)) + 1;
   data.rounds.push({ id, year: y, month: m, note: "", payments: data.members.filter(x => x.active).map(x => ({ memberId: x.id, status: "unpaid", amount: data.settings.monthlyAmount })) });
   openYears.add(y); openRounds.add(id);
-  render(); saveData();
-};
-$("genpast-btn").onclick = () => {
-  const missing = missingPastRounds();
-  if (!missing || !missing.length) return;
-  let nextId = Math.max(0, ...data.rounds.map(r => r.id)) + 1;
-  for (const mm of missing) {
-    data.rounds.push({ id: nextId++, year: mm.year, month: mm.month, note: "", payments: data.members.filter(x => x.active).map(x => ({ memberId: x.id, status: "unpaid", amount: data.settings.monthlyAmount })) });
-  }
   render(); saveData();
 };
 $("set-start-clear").onclick = () => { $("set-start").value = ""; };
