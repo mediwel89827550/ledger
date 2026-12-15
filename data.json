@@ -1855,17 +1855,17 @@
    "payments": [
     {
      "memberId": 1,
-     "status": "unpaid",
+     "status": "paid",
      "amount": 5000
     },
     {
      "memberId": 2,
-     "status": "unpaid",
+     "status": "paid",
      "amount": 5000
     },
     {
      "memberId": 3,
-     "status": "unpaid",
+     "status": "paid",
      "amount": 5000
     },
     {
