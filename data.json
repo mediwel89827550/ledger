@@ -1812,7 +1812,7 @@
    "payments": [
     {
      "memberId": 1,
-     "status": "unpaid",
+     "status": "paid",
      "amount": 5000
     },
     {
@@ -1860,17 +1860,17 @@
     },
     {
      "memberId": 2,
-     "status": "paid",
+     "status": "unpaid",
      "amount": 5000
     },
     {
      "memberId": 3,
-     "status": "paid",
+     "status": "unpaid",
      "amount": 5000
     },
     {
      "memberId": 4,
-     "status": "paid",
+     "status": "unpaid",
      "amount": 5000
     },
     {
